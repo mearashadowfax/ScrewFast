@@ -2,12 +2,24 @@
 import type { Props } from '@astrojs/starlight/props';
 import StarlightHead from '@astrojs/starlight/components/Head.astro';
 import VtbotStarlight from 'astro-vtbot/components/starlight/Base.astro';
+import { getImage } from 'astro:assets';
+import { OG } from '@data/constants';
+
+// Same processed social image the marketing pages use (see Meta.astro).
+const socialImageRes = await getImage({
+  src: OG.image,
+  width: 1200,
+  height: 600,
+});
+const socialImage = new URL(socialImageRes.src, Astro.site).href;
 ---
 
 <VtbotStarlight {...Astro.props} viewTransitionsFallback="animate">
   <StarlightHead {...Astro.props}>
     <slot />
   </StarlightHead>
+  <meta property="og:image" content={socialImage} />
+  <meta name="twitter:image" content={socialImage} />
   <script>
     import '@scripts/lenisSmoothScroll.js';
   </script>

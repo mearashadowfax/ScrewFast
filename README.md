@@ -188,7 +188,7 @@ Docs live in `src/content/docs/` and are served by [Starlight](https://starlight
 
 Marketing pages are file-based: `src/pages/` for English, `src/pages/fr/` for French, each rendering a shared view from `src/views/`. A `LanguagePicker` component switches between them. Everything locale-related lives in [`src/utils/locale.ts`](src/utils/locale.ts) (the locale list, `resolveLocale()`, `localePath()`, `alternatePaths()`); a middleware resolves the locale once per request and exposes it as `Astro.locals.locale`, with the matching copy table as `Astro.locals.copy`. UI strings live in [`src/copy/en.ts`](src/copy/en.ts) and [`src/copy/fr.ts`](src/copy/fr.ts); the French table is typed against the English one, so a missing translation fails `astro check`. Docs locales are configured in Starlight; guides and the welcome page are translated, other docs sections fall back to English.
 
-A static build can only have one `404.html` (English). A French 404 is also built at `/fr/404/`; the `rewrites` entry in [`vercel.json`](vercel.json) sends missing `/fr/…` paths to it (Vercel serves rewrites with a 200 status). On Netlify use a `_redirects` line instead: `/fr/* /fr/404/index.html 404`.
+A static build can only have one `404.html` (English). A French 404 is also built at `/fr/404/`; the last route in [`vercel.json`](vercel.json) serves it for missing `/fr/…` paths with a 404 status. (A plain `rewrites` entry would serve it with 200, which search engines report as a soft 404.) On Netlify use a `_redirects` line instead: `/fr/* /fr/404/index.html 404`.
 
 ### Icons
 

@@ -116,22 +116,6 @@ export default defineConfig({
           './src/components/ui/starlight/MobileMenuFooter.astro',
         ThemeSelect: './src/components/ui/starlight/ThemeSelect.astro',
       },
-      head: [
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:image',
-            content: 'https://screwfast.uk' + '/social.webp',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'twitter:image',
-            content: 'https://screwfast.uk' + '/social.webp',
-          },
-        },
-      ],
     }),
     mdx(),
   ],
