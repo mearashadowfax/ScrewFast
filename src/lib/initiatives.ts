@@ -18,24 +18,21 @@ export async function getInitiatives(
   try {
     const allEntries = await getCollection("initiatives");
 
-    // Download and optimize images if they don't exist yet
-
-    await Promise.all(
-      allEntries.map(async (entry: any) => {
-        if (entry.data.logoUrl) {
-          await downloadAndOptimizeImage(
-            entry.data.logoUrl,
-            entry.data.slug,
-          );
-        }
+    // Télécharge les logos manquants. Le champ `logo` est calculé par le
+    // loader AVANT ce téléchargement : pour une initiative fraîchement ajoutée
+    // sur NocoDB il vaut donc « Vide ». On le recalcule une fois l'image
+    // présente, sinon le logo n'apparaît qu'au build suivant.
+    const withLogos = await Promise.all(
+      (allEntries as any[]).map(async (entry) => {
+        const data = entry.data as Initiative;
+        const local = data.logoUrl
+          ? await downloadAndOptimizeImage(data.logoUrl, data.slug)
+          : null;
+        return local && local !== data.logo ? { ...data, logo: local } : data;
       }),
     );
 
-    const filtered = (allEntries as any[]).filter(
-      (entry) => entry.data.langue === language,
-    );
-
-    return filtered.map((entry) => entry.data);
+    return withLogos.filter((data) => data.langue === language);
   } catch (error) {
     console.error("Error loading initiatives from collection:", error);
     return [];
